@@ -11,7 +11,6 @@ button.addEventListener('click', async () => {
   try {
     const response = await fetch('https://ntfy.sh/' + TOPIC, {
       method: 'POST',
-      headers: {'Content-Type': 'text/plain'},
       body: '入庫しました'
     });
     if (!response.ok) throw new Error('HTTP ' + response.status);
