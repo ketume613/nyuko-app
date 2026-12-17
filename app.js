@@ -11,10 +11,12 @@ button.addEventListener('click', async () => {
   try {
     const response = await fetch('https://ntfy.sh/' + TOPIC, {
       method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'text/plain'},
       body: '入庫しました'
     });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    status.textContent = '送信完了：' + new Date().toLocaleTimeString('ja-JP');
+    // no-cors は応答を読めないため、配信成功とは断定しない。
+    status.textContent = '送信要求済み（受信端末で確認してください）：' + new Date().toLocaleTimeString('ja-JP');
     if (navigator.vibrate) navigator.vibrate(100);
   } catch (error) {
     console.error(error);
